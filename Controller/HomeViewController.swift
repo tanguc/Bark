@@ -206,7 +206,7 @@ class HomeViewController: BaseViewController<HomeViewModel> {
                 return
             }
 
-            let granted = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge, .criticalAlert])) ?? false
+            let granted = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])) ?? false
             if granted {
                 UIApplication.shared.registerForRemoteNotifications()
             }

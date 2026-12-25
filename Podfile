@@ -28,7 +28,6 @@ def pods
     pod 'DropDown'
     pod 'ImageViewer.swift', :git => 'https://github.com/Finb/ImageViewer.swift'
     
-    pod 'SwiftyStoreKit'
 end
 
 target 'Bark' do

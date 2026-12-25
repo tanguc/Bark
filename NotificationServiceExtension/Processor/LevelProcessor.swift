@@ -30,7 +30,8 @@ class LevelProcessor: NotificationContentProcessor {
             "passive": UNNotificationInterruptionLevel.passive,
             "active": UNNotificationInterruptionLevel.active,
             "timeSensitive": UNNotificationInterruptionLevel.timeSensitive,
-            "timesensitive": UNNotificationInterruptionLevel.timeSensitive
+            "timesensitive": UNNotificationInterruptionLevel.timeSensitive,
+            "critical": UNNotificationInterruptionLevel.timeSensitive
         ]
         bestAttemptContent.interruptionLevel = interruptionLevels[level] ?? .active
         return bestAttemptContent
@@ -59,10 +60,9 @@ extension LevelProcessor {
 }
 
 extension UNMutableNotificationContent {
-    /// 是否是重要警告
-    var isCritical: Bool {
-        self.userInfo["level"] as? String == "critical"
-    }
+    /// critical alerts need an entitlement that Apple gives on request; without it the sound is
+    /// refused, so "critical" is delivered as time sensitive
+    var isCritical: Bool { false }
 
     /// 声音名称
     var soundName: String? {

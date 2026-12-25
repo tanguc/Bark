@@ -100,16 +100,6 @@ class MessageSettingsViewModel: ViewModel, ViewModelType {
                 )
             ))
 
-            if let infoDict = Bundle.main.infoDictionary,
-               let runId = infoDict["GitHub Run Id"] as? String
-            {
-                infosettings.append(.detail(
-                    title: "Github Run Id",
-                    text: "\(runId)",
-                    textColor: BKColor.grey.darken2,
-                    url: URL(string: "https://github.com/Finb/Bark/actions/runs/\(runId)")
-                ))
-            }
             settings.append(
                 SectionModel(
                     model: MessageSettingSection(header: "info".localized, footer: "buildDesc".localized),
@@ -136,27 +126,13 @@ class MessageSettingsViewModel: ViewModel, ViewModelType {
                 title: "sourceCode".localized,
                 text: nil,
                 textColor: nil,
-                url: URL(string: "https://github.com/Finb/Bark")
+                url: URL(string: "https://github.com/tanguc/Bark")
             ))
             
             settings.append(
                 SectionModel(
                     model: MessageSettingSection(header: "other".localized),
                     items: otherSettings
-                )
-            )
-            
-            // 捐赠
-            var donateSettings = [MessageSettingItem]()
-            donateSettings.append(.donate(title: "oneTimeDonation".localized, productId: "bark.oneTimeDonation.18"))
-            donateSettings.append(.donate(title: "continuousSupport".localized, productId: "bark.continuousSupport.18"))
-            settings.append(
-                SectionModel(
-                    model: MessageSettingSection(
-                        header: "donate".localized,
-                        footer: nil
-                    ),
-                    items: donateSettings
                 )
             )
             
@@ -221,8 +197,6 @@ enum MessageSettingItem {
     case deviceToken(viewModel: MutableTextCellViewModel)
     // 分隔线
     case spacer(height: CGFloat, color: UIColor?)
-    // 捐赠
-    case donate(title: String, productId: String)
 }
 
 struct MessageSettingSection {

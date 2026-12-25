@@ -12,3 +12,4 @@ Pods/
 xcuserdata
 buildServer.json
 *.p8
+Config/Local.xcconfig

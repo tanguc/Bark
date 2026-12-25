@@ -10,7 +10,11 @@ import Foundation
 import RxCocoa
 import RxSwift
 
-let defaultServer = "https://api.day.app"
+/// host set at build time with BARK_DEFAULT_HOST, see Config/Bark.xcconfig
+let defaultServer: String = {
+    let host = Bundle.main.object(forInfoDictionaryKey: "BarkDefaultHost") as? String ?? ""
+    return "https://" + (host.isEmpty ? "bark.example.com" : host)
+}()
 
 class Server: Codable {
     let id: String

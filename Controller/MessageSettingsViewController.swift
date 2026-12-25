@@ -11,7 +11,6 @@ import RxCocoa
 import RxDataSources
 import RxSwift
 import SVProgressHUD
-import SwiftyStoreKit
 import UIKit
 import UniformTypeIdentifiers
 
@@ -25,7 +24,6 @@ class MessageSettingsViewController: BaseViewController<MessageSettingsViewModel
         tableView.register(DetailTextCell.self, forCellReuseIdentifier: "\(DetailTextCell.self)")
         tableView.register(MutableTextCell.self, forCellReuseIdentifier: "\(MutableTextCell.self)")
         tableView.register(SpacerCell.self, forCellReuseIdentifier: "\(SpacerCell.self)")
-        tableView.register(DonateCell.self, forCellReuseIdentifier: "\(DonateCell.self)")
         
         if #available(iOS 26.0, *) {
             // iOS26 修改的圆角，将其改回
@@ -56,24 +54,6 @@ class MessageSettingsViewController: BaseViewController<MessageSettingsViewModel
             make.top.bottom.equalToSuperview()
             make.left.right.equalTo(self.view.safeAreaLayoutGuide)
         }
-    
-        // 捐赠内购没有任何逻辑，就不往 ViewModel 里放了，在这里处理一下得了
-        self.tableView.rx.modelSelected(MessageSettingItem.self).asObservable().compactMap { item in
-            if case .donate(_, let productId) = item {
-                return productId
-            }
-            return nil
-        }.subscribe(onNext: { [weak self] productId in
-            SVProgressHUD.show()
-            SwiftyStoreKit.purchaseProduct(productId) { result in
-                SVProgressHUD.dismiss()
-                if case .success = result {
-                    let alert = UIAlertController(title: "successfulDonation".localized, message: "thankYouSupport".localized, preferredStyle: .alert)
-                    alert.addAction(UIAlertAction(title: "donateOK".localized, style: .default, handler: nil))
-                    self?.present(alert, animated: true)
-                }
-            }
-        }).disposed(by: rx.disposeBag)
     }
     
     ///  导入、导出操作枚举
@@ -212,12 +192,6 @@ class MessageSettingsViewController: BaseViewController<MessageSettingsViewModel
                     cell.backgroundColor = color
                     return cell
                 }
-            case .donate(let title, let productId):
-                if let cell = tableView.dequeueReusableCell(withIdentifier: "\(DonateCell.self)") as? DonateCell {
-                    cell.title = title
-                    cell.productId = productId
-                    return cell
-                }
             }
             
             return UITableViewCell()
@@ -283,18 +257,10 @@ class MessageSettingsViewController: BaseViewController<MessageSettingsViewModel
     
     func openLink(link: String) {
         switch link {
-        case "privacyPolicy":
-            self.navigationController?.present(BarkSFSafariViewController(
-                url: URL(string: "https://api.day.app/privacy")!
-            ), animated: true, completion: nil)
         case "userAgreement":
             self.navigationController?.present(BarkSFSafariViewController(
                 url: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula")!
             ), animated: true, completion: nil)
-        case "restoreSubscription":
-            SwiftyStoreKit.restorePurchases { [weak self] _ in
-                self?.showSnackbar(text: "done".localized)
-            }
         default: break
         }
     }

@@ -1,3 +1,8 @@
+> Personal fork of [Finb/Bark](https://github.com/Finb/Bark). It registers with your own
+> [bark-server](https://github.com/tanguc/bark-server) only, has its own app id, and leaves out the
+> donation purchases and critical alerts (sent as time sensitive). To build it, set your Apple team and
+> server name in `Config/Local.xcconfig` (see `Config/Bark.xcconfig`) and run `pod install`.
+
 English | **[中文](README.zh.md)** | **[日本語](README.ja.md)**
 ## Bark
 Bark is a push notification tool app. It's free, simple, and secure, leveraging APNs without draining device battery.<br/>

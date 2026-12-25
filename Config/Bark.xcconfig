@@ -1,0 +1,4 @@
+// Settings for all targets. Put your own values in Config/Local.xcconfig, which git ignores:
+//   DEVELOPMENT_TEAM = <Apple team id>
+//   BARK_DEFAULT_HOST = <host name of your bark-server, without https://>
+#include? "Local.xcconfig"

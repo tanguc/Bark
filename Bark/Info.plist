@@ -22,7 +22,7 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>me.fin.bark</string>
+			<string>com.tanguc.bark</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>bark</string>
@@ -31,8 +31,8 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
-	<key>GitHub Run Id</key>
-	<string>0</string>
+	<key>BarkDefaultHost</key>
+	<string>$(BARK_DEFAULT_HOST)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>

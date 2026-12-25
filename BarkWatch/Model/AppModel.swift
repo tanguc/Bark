@@ -42,7 +42,7 @@ final class AppModel {
 
     func requestAuthorization() async {
         _ = try? await UNUserNotificationCenter.current()
-            .requestAuthorization(options: [.alert, .sound, .criticalAlert])
+            .requestAuthorization(options: [.alert, .sound])
     }
 
     func didRegister(deviceToken: String) {
