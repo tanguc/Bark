@@ -139,6 +139,11 @@ final class ServerStore {
             return
         }
 
+        // needs no password, servers without this route get the normal push
+        var testRequest = URLRequest(url: baseURL.appendingPathComponent("test/\(server.key)"))
+        testRequest.httpMethod = "POST"
+        testRequest.timeoutInterval = 15
+
         var request = URLRequest(url: baseURL.appendingPathComponent("push"))
         request.httpMethod = "POST"
         request.timeoutInterval = 15
@@ -153,6 +158,18 @@ final class ServerStore {
         isSending = true
         testResult = nil
         defer { isSending = false }
+
+        let testResponse = try? await URLSession.shared.data(for: testRequest).1
+        switch (testResponse as? HTTPURLResponse)?.statusCode {
+        case 200:
+            testResult = .sent
+            return
+        case 429:
+            testResult = .failed("testPushWait".localized)
+            return
+        default:
+            break
+        }
 
         do {
             let (data, response) = try await URLSession.shared.data(for: request)

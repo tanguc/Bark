@@ -67,10 +67,21 @@ class SectionViewController_iPad: BaseViewController<SectionViewModel>, UITableV
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "\(UITableViewCell.self)") else {
                 return UITableViewCell()
             }
-            cell.selectionStyle = .gray
-            cell.imageView?.image = item.image
-            cell.imageView?.tintColor = BKColor.grey.darken4
-            cell.textLabel?.text = item.title
+            // the default selection color hides the label on a Mac
+            cell.configurationUpdateHandler = { cell, state in
+                let selected = state.isSelected || state.isHighlighted
+                var content = UIListContentConfiguration.cell()
+                content.image = item.image
+                content.imageProperties.tintColor = selected ? .black : BKColor.grey.darken4
+                content.text = item.title
+                content.textProperties.color = selected ? .black : .label
+                cell.contentConfiguration = content
+                var background = UIBackgroundConfiguration.listGroupedCell()
+                if selected {
+                    background.backgroundColor = .systemOrange
+                }
+                cell.backgroundConfiguration = background
+            }
             return cell
         }
         output.items

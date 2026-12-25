@@ -1757,7 +1757,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Please enter %d-bytes Iv"
+            "value" : "Please enter a %d-byte Iv"
           }
         },
         "it" : {
@@ -1792,7 +1792,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Please enter %d-bytes Key"
+            "value" : "Please enter a %d-byte Key"
           }
         },
         "it" : {
@@ -4694,13 +4694,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$d minute ago"
+            "value" : "%1$d minutes ago"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$d minuto fa"
+            "value" : "%1$d minuti fa"
           }
         },
         "ja" : {
