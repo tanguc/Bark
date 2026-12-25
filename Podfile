@@ -70,6 +70,14 @@ target 'BarkWatchNotificationService' do
 end
 
 
+# this pod copies a loose PrivacyInfo.xcprivacy over the one of the app
+pre_install do |installer|
+    installer.pod_targets.select { |t| t.pod_name == 'SVProgressHUD' }.flat_map(&:specs).each do |spec|
+        resources = spec.attributes_hash['resources']
+        resources.delete('SVProgressHUD/PrivacyInfo.xcprivacy') if resources.is_a?(Array)
+    end
+end
+
 post_install do |installer|
     installer.pods_project.targets.each do |target|
         target.build_configurations.each do |config|
