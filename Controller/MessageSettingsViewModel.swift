@@ -102,7 +102,7 @@ class MessageSettingsViewModel: ViewModel, ViewModelType {
 
             settings.append(
                 SectionModel(
-                    model: MessageSettingSection(header: "info".localized, footer: "buildDesc".localized),
+                    model: MessageSettingSection(header: "info".localized),
                     items: infosettings
                 )
             )
@@ -113,14 +113,20 @@ class MessageSettingsViewModel: ViewModel, ViewModelType {
                 title: "faq".localized,
                 text: nil,
                 textColor: nil,
-                url: URL(string: "faqUrl".localized)
+                url: URL(string: SupportPage.faq.url)
+            ))
+            otherSettings.append(.detail(
+                title: "privacyPolicy".localized,
+                text: nil,
+                textColor: nil,
+                url: URL(string: SupportPage.privacy.url)
             ))
 
             otherSettings.append(.detail(
                 title: "documentation".localized,
                 text: nil,
                 textColor: nil,
-                url: URL(string: "docUrl".localized)
+                url: URL(string: SupportPage.start.url)
             ))
             otherSettings.append(.detail(
                 title: "sourceCode".localized,

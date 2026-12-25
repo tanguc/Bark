@@ -121,12 +121,12 @@ class CryptoSettingViewModel: ViewModel, ViewModelType {
                 if fields.mode == "GCM" {
                     return
                         """
-                        // Documentation: \("encryptionUrl".localized)
+                        // Documentation: \(SupportPage.encryption.url)
                         
                         const crypto = require('crypto');
 
 
-                        // bark key
+                        // device key
                         const deviceKey = '\(deviceKey)';
                         // push payload
                         const json = JSON.stringify({ body: "test", sound: "birdsong" });
@@ -167,11 +167,11 @@ class CryptoSettingViewModel: ViewModel, ViewModelType {
                         """
                         #!/usr/bin/env bash
                         
-                        # Documentation: \("encryptionUrl".localized)
+                        # Documentation: \(SupportPage.encryption.url)
                         
                         set -e
 
-                        # bark key
+                        # device key
                         deviceKey='\(deviceKey)'
                         # push payload
                         json='{"body": "test", "sound": "birdsong"}'

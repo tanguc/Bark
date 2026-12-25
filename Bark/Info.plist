@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Bark</string>
+	<string>Barkwire</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -33,6 +33,8 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>BarkDefaultHost</key>
 	<string>$(BARK_DEFAULT_HOST)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>
@@ -41,7 +43,9 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>We are using the camera to scan a QR code</string>
+	<string>Scan the QR code of a server</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Barkwire connects to a push server on your own network when you add one.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Save the image to the photo library</string>
 	<key>NSUserActivityTypes</key>
@@ -74,7 +78,7 @@
 	<string>LaunchScreen</string>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
-		<string>armv7</string>
+		<string>arm64</string>
 	</array>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>

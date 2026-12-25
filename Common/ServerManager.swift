@@ -11,10 +11,26 @@ import RxCocoa
 import RxSwift
 
 /// host set at build time with BARK_DEFAULT_HOST, see Config/Bark.xcconfig
-let defaultServer: String = {
+let defaultHost: String = {
     let host = Bundle.main.object(forInfoDictionaryKey: "BarkDefaultHost") as? String ?? ""
-    return "https://" + (host.isEmpty ? "bark.example.com" : host)
+    return host.isEmpty ? "bark.example.com" : host
 }()
+
+let defaultServer = "https://" + defaultHost
+
+/// pages of the default server
+enum SupportPage: String {
+    case start = "support#start"
+    case faq = "support#faq"
+    case params = "support#params"
+    case encryption = "support#encryption"
+    case server = "support#server"
+    case privacy
+
+    var url: String {
+        return "\(defaultServer)/\(rawValue)"
+    }
+}
 
 class Server: Codable {
     let id: String
@@ -112,6 +128,8 @@ class ServerManager: NSObject {
         }
     }
     let currentServerUpdateRelay = PublishRelay<Server>()
+    /// true when the current server has no key and the last registration failed
+    let registerFailedRelay = BehaviorRelay(value: false)
 
     /// 更改当前选中的 server
     func setCurrentServer(serverId: String) {
@@ -224,6 +242,9 @@ class ServerManager: NSObject {
                     if result.0.id == self.currentServer.id {
                         self.currentServerUpdateRelay.accept(result.0)
                     }
+                }
+                if result.0.id == self.currentServer.id {
+                    self.registerFailedRelay.accept(result.0.key.isEmpty)
                 }
             } onError: { _ in
 

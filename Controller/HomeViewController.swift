@@ -200,7 +200,9 @@ class HomeViewController: BaseViewController<HomeViewModel> {
             guard let self else { return }
             let settings = await UNUserNotificationCenter.current().notificationSettings()
             if settings.authorizationStatus == .denied || settings.criticalAlertSetting == .disabled {
-                if let url = URL(string: UIApplication.openSettingsURLString) {
+                if ProcessInfo.processInfo.isiOSAppOnMac {
+                    await self.openMacNotificationSettings()
+                } else if let url = URL(string: UIApplication.openSettingsURLString) {
                     await UIApplication.shared.open(url)
                 }
                 return
@@ -212,6 +214,18 @@ class HomeViewController: BaseViewController<HomeViewModel> {
             }
             self.refreshNotificationPermission()
         }
+    }
+
+    // openSettingsURLString opens a keyboard window on a Mac
+    private func openMacNotificationSettings() async {
+        if let url = URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension"),
+           await UIApplication.shared.open(url)
+        {
+            return
+        }
+        let alert = UIAlertController(title: "notificationPermissionOff".localized, message: "macNotificationSettings".localized, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "confirm".localized, style: .cancel))
+        present(alert, animated: true)
     }
 
     @objc private func updateExample() {
@@ -275,11 +289,11 @@ class HomeViewController: BaseViewController<HomeViewModel> {
     }
 
     @objc private func openDocumentation() {
-        openWebPage("paramsUrl".localized)
+        openWebPage(SupportPage.params.url)
     }
 
     @objc private func openFAQ() {
-        openWebPage("faqUrl".localized)
+        openWebPage(SupportPage.faq.url)
     }
 
     private func openWebPage(_ urlString: String) {

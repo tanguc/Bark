@@ -38,7 +38,7 @@ class NewServerViewModel: ViewModel, ViewModelType {
         let showSnackbar = PublishRelay<String>()
 
         let notice = input.noticeClick
-            .map { URL(string: "deployUrl".localized)! }
+            .map { URL(string: SupportPage.server.url)! }
             .asDriver()
         
         input.viewDidAppear

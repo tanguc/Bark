@@ -63,6 +63,13 @@ class HomeViewModel: ViewModel, ViewModelType {
             .bind(to: showSnackbar)
             .disposed(by: rx.disposeBag)
 
+        ServerManager.shared.registerFailedRelay
+            .filter { $0 }
+            .map { _ in "registerFailed".localized }
+            .observe(on: MainScheduler.asyncInstance)
+            .bind(to: showSnackbar)
+            .disposed(by: rx.disposeBag)
+
         return Output(
             title: title.asDriver(),
             exampleText: exampleText.asDriver(),
@@ -79,17 +86,34 @@ class HomeViewModel: ViewModel, ViewModelType {
             return .just("InvalidServer".localized)
         }
 
+        let push = send(request).map { status, error -> String in
+            if error == nil, (200..<300).contains(status) {
+                return "testPushSent".localized
+            }
+            return "testPushFailed".localized(with: "\(status) \(error?.localizedDescription ?? "")")
+        }
+
+        // needs no password, servers without this route get the normal push
+        guard let url = URL(string: "\(server.cleanAddress)/test/\(server.key)") else { return push }
+        var testRequest = URLRequest(url: url)
+        testRequest.httpMethod = "POST"
+        return send(testRequest).flatMap { status, _ -> Observable<String> in
+            switch status {
+            case 200:
+                return .just("testPushSent".localized)
+            case 429:
+                return .just("testPushWait".localized)
+            default:
+                return push
+            }
+        }
+    }
+
+    private func send(_ request: URLRequest) -> Observable<(status: Int, error: Error?)> {
         return Observable.create { observer in
             let task = URLSession.shared.dataTask(with: request) { _, response, error in
                 DispatchQueue.main.async {
-                    if error == nil,
-                       let response = response as? HTTPURLResponse,
-                       (200..<300).contains(response.statusCode)
-                    {
-                        observer.onNext("testPushSent".localized)
-                    } else {
-                        observer.onNext("testPushFailed".localized(with: "\((response as? HTTPURLResponse)?.statusCode ?? 0) \(error?.localizedDescription ?? "")"))
-                    }
+                    observer.onNext(((response as? HTTPURLResponse)?.statusCode ?? 0, error))
                     observer.onCompleted()
                 }
             }
@@ -143,13 +167,16 @@ class HomeViewModel: ViewModel, ViewModelType {
         let server = ServerManager.shared.currentServer
         let address = server.cleanAddress
         let key = server.key.isEmpty ? "YOUR_KEY" : server.key
+        let needsPassword = server.host.lowercased() == defaultHost.lowercased()
+        let auth = needsPassword ? "-u USER:PASSWORD " : ""
+        let authLine = needsPassword ? "-u USER:PASSWORD \\\n  " : ""
         switch type {
         case .get:
-            return "curl -X GET '\(address)/\(key)/\(ExampleParams.title)/\(ExampleParams.body)?group=\(ExampleParams.group)&ttl=\(ExampleParams.ttl)'"
+            return "curl \(auth)-X GET '\(address)/\(key)/\(ExampleParams.title)/\(ExampleParams.body)?group=\(ExampleParams.group)&ttl=\(ExampleParams.ttl)'"
         case .post:
             return """
             curl -X POST \(address)/\(key) \\
-              -d "title=\(ExampleParams.title)" \\
+              \(authLine)-d "title=\(ExampleParams.title)" \\
               -d "body=\(ExampleParams.body)" \\
               -d "group=\(ExampleParams.group)" \\
               -d "ttl=\(ExampleParams.ttl)"
@@ -157,7 +184,7 @@ class HomeViewModel: ViewModel, ViewModelType {
         case .json:
             return """
             curl -X POST \(address)/push \\
-              -H "Content-Type: application/json" \\
+              \(authLine)-H "Content-Type: application/json" \\
               -d '{
                 "device_key": "\(key)",
                 "title": "\(ExampleParams.title)",

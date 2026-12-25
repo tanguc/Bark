@@ -421,41 +421,6 @@
         }
       }
     },
-    "buildDesc" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bark uses GitHub Actions to build and publish itself to the App Store. You can verify the ‘run_id’ in the URL to ensure Bark was built from its original open-source codebase."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bark usa GitHub Actions per compilarsi e pubblicarsi sull'App Store. Puoi verificare il 'run_id' nell'URL per assicurarti che Bark sia stato compilato dal codice sorgente open-source originale."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BarkはGitHub Actionsを使用して自身をビルドし、App Storeに公開します。URL内の「run_id」を確認して、Barkがオリジナルのオープンソースコードベースからビルドされたことを確認できます。"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bark, kendisini oluşturmak ve App Store'da yayınlamak için GitHub Actions'ı kullanır. Bark'ın orijinal açık kaynak kod tabanından oluşturulduğundan emin olmak için URL'deki 'run_id'yi doğrulayabilirsiniz."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bark 由 GitHub Actions 构建后上传到 App Store，此信息可帮助你确认当前版本是由开源代码所构建，未经任何人(包含作者)修改。"
-          }
-        }
-      }
-    },
     "Cancel" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1022,31 +987,31 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sent to iPhone. Open Bark on your iPhone to finish copying."
+            "value" : "Sent to iPhone. Open Barkwire on your iPhone to finish copying."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inviato all'iPhone. Apri Bark sul tuo iPhone per completare la copia."
+            "value" : "Inviato all'iPhone. Apri Barkwire sul tuo iPhone per completare la copia."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone に送信しました。iPhone の Bark を開いてコピーを完了してください。"
+            "value" : "iPhone に送信しました。iPhone の Barkwire を開いてコピーを完了してください。"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iPhone'a gönderildi. Kopyalamayı tamamlamak için iPhone'unuzdaki Bark'ı açın."
+            "value" : "iPhone'a gönderildi. Kopyalamayı tamamlamak için iPhone'unuzdaki Barkwire'ı açın."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已发送到 iPhone，打开 iPhone 上的 Bark 完成复制"
+            "value" : "已发送到 iPhone，打开 iPhone 上的 Barkwire 完成复制"
           }
         }
       }
@@ -1477,19 +1442,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deploy a self-hosted Bark server"
+            "value" : "Deploy a self-hosted Barkwire server"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Installa un server Bark self-hosted"
+            "value" : "Installa un server Barkwire self-hosted"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "セルフホスト型Barkサーバーをデプロイ"
+            "value" : "セルフホスト型Barkwireサーバーをデプロイ"
           }
         },
         "tr" : {
@@ -1502,41 +1467,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "查看服务端部署教程"
-          }
-        }
-      }
-    },
-    "deployUrl" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/en-us/deploy"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/en-us/deploy"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/en-us/deploy"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/en-us/deploy"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/deploy"
           }
         }
       }
@@ -1681,41 +1611,6 @@
         }
       }
     },
-    "docUrl" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/en-us/?id=bark"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/en-us/?id=bark"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/en-us/?id=bark"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/en-us/?id=bark"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/?id=bark"
-          }
-        }
-      }
-    },
     "donate" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1852,41 +1747,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "加密设置"
-          }
-        }
-      }
-    },
-    "encryptionUrl" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/en-us/encryption"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/en-us/encryption"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/en-us/encryption"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/en-us/encryption"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/encryption"
           }
         }
       }
@@ -2272,41 +2132,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "常见问题"
-          }
-        }
-      }
-    },
-    "faqUrl" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/en-us/faq"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/en-us/faq"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/en-us/faq"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/en-us/faq"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/faq"
           }
         }
       }
@@ -2796,6 +2621,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最近一个月"
+          }
+        }
+      }
+    },
+    "macNotificationSettings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go to System Settings > Notifications > Barkwire to turn on notifications."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vai in Impostazioni di Sistema > Notifiche > Barkwire per attivare le notifiche."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「システム設定」>「通知」>「Barkwire」で通知を有効にしてください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildirimleri açmak için Sistem Ayarları > Bildirimler > Barkwire bölümüne gidin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请前往“系统设置”>“通知”>“Barkwire”开启通知。"
           }
         }
       }
@@ -3360,41 +3220,6 @@
         }
       }
     },
-    "paramsUrl" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/en-us/params"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/en-us/params"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/en-us/params"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/en-us/params"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "https://bark.day.app/#/params"
-          }
-        }
-      }
-    },
     "permissionGuide" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3489,7 +3314,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "gizlilik politikası"
+            "value" : "Gizlilik Politikası"
           }
         },
         "zh-Hans" : {
@@ -3531,6 +3356,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "推送参数"
+          }
+        }
+      }
+    },
+    "registerFailed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not reach the server. Check the connection."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile raggiungere il server. Controlla la connessione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サーバーに接続できません。接続を確認してください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunucuya ulaşılamadı. Bağlantıyı kontrol edin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法连接到服务器，请检查网络连接。"
           }
         }
       }
@@ -3646,25 +3506,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bark could not get a DeviceToken from the server."
+            "value" : "Barkwire could not get a DeviceToken from the server."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bark non è riuscito a ottenere un DeviceToken dal server."
+            "value" : "Barkwire non è riuscito a ottenere un DeviceToken dal server."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BarkはサーバーからDeviceTokenを取得できませんでした。"
+            "value" : "BarkwireはサーバーからDeviceTokenを取得できませんでした。"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bark sunucudan bir DeviceToken alamadı."
+            "value" : "Barkwire sunucudan bir DeviceToken alamadı."
           }
         },
         "zh-Hans" : {
@@ -4589,31 +4449,31 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sync failed. Open Bark on your iPhone and try again."
+            "value" : "Sync failed. Open Barkwire on your iPhone and try again."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sincronizzazione non riuscita. Apri Bark sul tuo iPhone e riprova."
+            "value" : "Sincronizzazione non riuscita. Apri Barkwire sul tuo iPhone e riprova."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "同期に失敗しました。iPhone で Bark を開いて再試行してください。"
+            "value" : "同期に失敗しました。iPhone で Barkwire を開いて再試行してください。"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Senkronizasyon başarısız. iPhone'unuzda Bark'ı açıp tekrar deneyin."
+            "value" : "Senkronizasyon başarısız. iPhone'unuzda Barkwire'ı açıp tekrar deneyin."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "同步失败，请打开 iPhone 上的 Bark 后重试。"
+            "value" : "同步失败，请打开 iPhone 上的 Barkwire 后重试。"
           }
         }
       }
@@ -4684,6 +4544,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "测试推送已发送"
+          }
+        }
+      }
+    },
+    "testPushWait" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wait a few seconds before sending another test."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attendi qualche secondo prima di inviare un altro test."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "数秒待ってからもう一度テストを送信してください。"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni bir test göndermeden önce birkaç saniye bekleyin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请稍等几秒后再发送测试。"
           }
         }
       }
@@ -5357,31 +5252,31 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "See the latest items from Bark history at a glance."
+            "value" : "See the latest items from Barkwire history at a glance."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vedi a colpo d'occhio gli ultimi elementi della cronologia di Bark."
+            "value" : "Vedi a colpo d'occhio gli ultimi elementi della cronologia di Barkwire."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Barkの履歴にある最新項目をひと目で確認できます。"
+            "value" : "Barkwireの履歴にある最新項目をひと目で確認できます。"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bark gecmisindeki en son ogeleri bir bakista gorun."
+            "value" : "Barkwire gecmisindeki en son ogeleri bir bakista gorun."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "快速查看 Bark 历史中的最新消息。"
+            "value" : "快速查看 Barkwire 历史中的最新消息。"
           }
         }
       }

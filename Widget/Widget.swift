@@ -71,7 +71,7 @@ private struct MediumRecentMessagesView: View {
         if let message = entry.snapshot.recentMessages(in: entry.selectedGroup).first {
             VStack(alignment: .leading, spacing: 5) {
                 HStack(alignment: .center, spacing: 5) {
-                    WidgetHeaderView(title: message.group ?? "Bark", icon: "app.badge.fill")
+                    WidgetHeaderView(title: message.group ?? "Barkwire", icon: "app.badge.fill")
 
                     Spacer(minLength: 0)
 
@@ -123,7 +123,7 @@ private struct SmallRecentMessagesView: View {
     var body: some View {
         if let message = entry.snapshot.recentMessages(in: entry.selectedGroup).first {
             VStack(alignment: .leading, spacing: 5) {
-                WidgetHeaderView(title: message.group ?? "Bark", icon: "app.badge.fill")
+                WidgetHeaderView(title: message.group ?? "Barkwire", icon: "app.badge.fill")
                 VStack(alignment: .leading, spacing: 0) {
                     VStack(alignment: .leading, spacing: 4) {
                         if let titleText = message.title {
