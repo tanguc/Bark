@@ -6,7 +6,6 @@
 //  Copyright © 2022 Fin. All rights reserved.
 //
 
-import CryptoSwift
 import Foundation
 import RxCocoa
 import RxSwift

@@ -14,7 +14,6 @@ def pods
     pod 'SwiftyJSON'
     pod 'DefaultsKit'
     pod 'RealmSwift'
-    pod 'CryptoSwift'
     pod 'IQKeyboardManagerSwift/IQKeyboardToolbarManager'
     
     pod 'RxSwift'
@@ -42,7 +41,6 @@ end
 
 target 'NotificationServiceExtension' do
     pod 'Kingfisher'
-    pod 'CryptoSwift'
     pod 'SwiftyJSON'
 end
 
@@ -52,7 +50,6 @@ end
 
 target 'BarkWatch' do
     platform :watchos, '10.0'
-    pod 'CryptoSwift'
     pod 'Moya/RxSwift'
     pod 'RxCocoa'
     pod 'DefaultsKit'
@@ -66,7 +63,6 @@ end
 
 target 'BarkWatchNotificationService' do
     platform :watchos, '10.0'
-    pod 'CryptoSwift'
 end
 
 

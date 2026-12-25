@@ -6,7 +6,8 @@
 //  Copyright © 2023 Fin. All rights reserved.
 //
 
-import CryptoSwift
+import CommonCrypto
+import CryptoKit
 import Foundation
 
 enum Algorithm: String {
@@ -42,10 +43,15 @@ struct CryptoSettingFields: Codable {
 }
 
 struct AESCryptoModel {
-    let key: String
-    let mode: BlockMode
-    let padding: Padding
-    let aes: AES
+    private enum Mode {
+        case cbc(iv: Data)
+        case ecb
+        case gcm(iv: Data)
+    }
+
+    private let key: Data
+    private let mode: Mode
+    private let pkcs7: Bool
 
     @discardableResult
     static func validate(cryptoFields: CryptoSettingFields) throws -> String {
@@ -80,36 +86,39 @@ struct AESCryptoModel {
         let key = try AESCryptoModel.validate(cryptoFields: cryptoFields)
         let iv = try AESCryptoModel.iv(for: cryptoFields)
 
-        let mode: BlockMode
         switch cryptoFields.mode {
         case "CBC":
-            mode = CBC(iv: iv.bytes)
+            self.mode = .cbc(iv: Data(iv.utf8))
         case "ECB":
-            mode = ECB()
+            self.mode = .ecb
         case "GCM":
-            mode = GCM(iv: iv.bytes, mode: .combined)
+            self.mode = .gcm(iv: Data(iv.utf8))
         default:
             throw "Invalid Mode"
         }
+        self.key = Data(key.utf8)
+        self.pkcs7 = cryptoFields.padding == "pkcs7"
 
-        let padding: Padding
-        switch cryptoFields.padding {
-        case "noPadding":
-            padding = .noPadding
-        case "pkcs7":
-            padding = .pkcs7
-        default:
-            throw "Invalid Padding"
+        // the lengths above count characters: a non-ASCII key or iv has more bytes
+        guard self.key.count == Algorithm(rawValue: cryptoFields.algorithm)?.keyLength else {
+            throw "Invalid key size"
         }
-
-        self.key = key
-        self.mode = mode
-        self.padding = padding
-        self.aes = try AES(key: key.bytes, blockMode: self.mode, padding: self.padding)
+        guard iv.utf8.count == iv.count else {
+            throw "Invalid IV"
+        }
     }
 
     func encrypt(text: String) throws -> String {
-        return try aes.encrypt(Array(text.utf8)).toBase64()
+        let plain = Data(text.utf8)
+        switch mode {
+        case .gcm(let iv):
+            let box = try AES.GCM.seal(plain, using: SymmetricKey(data: key), nonce: AES.GCM.Nonce(data: iv))
+            return (box.ciphertext + box.tag).base64EncodedString()
+        case .cbc(let iv):
+            return try crypt(CCOperation(kCCEncrypt), plain, iv: iv).base64EncodedString()
+        case .ecb:
+            return try crypt(CCOperation(kCCEncrypt), plain, iv: nil).base64EncodedString()
+        }
     }
 
     func decrypt(ciphertext: String) throws -> String {
@@ -119,32 +128,54 @@ struct AESCryptoModel {
         guard let data = Data(base64Encoded: ciphertext, options: .ignoreUnknownCharacters) else {
             throw "Invalid Base64 ciphertext"
         }
-        let decryptedBytes: [UInt8]
-        do {
-            decryptedBytes = try aes.decrypt(data.byteArray)
-        } catch let gcmError as GCM.Error {
-            switch gcmError {
-            case .fail:
+        let decrypted: Data
+        switch mode {
+        case .gcm(let iv):
+            // the 16 byte tag follows the ciphertext
+            guard data.count >= 16 else {
                 throw "GCM authentication failed (check key or IV)"
-            case .invalidInitializationVector:
-                throw "Invalid IV"
             }
-        } catch let aesError as AES.Error {
-            switch aesError {
-            case .dataPaddingRequired:
-                throw "Ciphertext length invalid (data padding required)"
-            case .invalidKeySize:
-                throw "Invalid key size"
-            default:
-                throw "AES decryption failed: \(aesError)"
+            do {
+                let box = try AES.GCM.SealedBox(nonce: AES.GCM.Nonce(data: iv), ciphertext: data.dropLast(16), tag: data.suffix(16))
+                decrypted = try AES.GCM.open(box, using: SymmetricKey(data: key))
+            } catch {
+                throw "GCM authentication failed (check key or IV)"
             }
-        } catch {
-            throw "Decryption failed: \(error.rawString())"
+        case .cbc(let iv):
+            decrypted = try crypt(CCOperation(kCCDecrypt), data, iv: iv)
+        case .ecb:
+            decrypted = try crypt(CCOperation(kCCDecrypt), data, iv: nil)
         }
 
-        guard let decryptedString = String(bytes: decryptedBytes, encoding: .utf8) else {
+        guard let decryptedString = String(data: decrypted, encoding: .utf8) else {
             throw "Decrypted data is not valid UTF-8 string (check key or IV)"
         }
         return decryptedString
+    }
+
+    /// CBC with an iv, ECB without
+    private func crypt(_ operation: CCOperation, _ input: Data, iv: Data?) throws -> Data {
+        var options = pkcs7 ? CCOptions(kCCOptionPKCS7Padding) : 0
+        if iv == nil {
+            options |= CCOptions(kCCOptionECBMode)
+        }
+        var output = [UInt8](repeating: 0, count: input.count + kCCBlockSizeAES128)
+        var written = 0
+        let status = CCCrypt(
+            operation, CCAlgorithm(kCCAlgorithmAES), options,
+            [UInt8](key), key.count, iv.map { [UInt8]($0) },
+            [UInt8](input), input.count,
+            &output, output.count, &written
+        )
+        switch Int(status) {
+        case kCCSuccess:
+            return Data(output.prefix(written))
+        case kCCAlignmentError:
+            throw "Ciphertext length invalid (data padding required)"
+        case kCCDecodeError:
+            throw "AES decryption failed (check key or IV)"
+        default:
+            throw "AES failed: \(status)"
+        }
     }
 }

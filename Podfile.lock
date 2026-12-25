@@ -1,6 +1,5 @@
 PODS:
   - Alamofire (5.12.2)
-  - CryptoSwift (1.10.0)
   - DefaultsKit (0.3.2)
   - Differentiator (5.0.0)
   - DropDown (2.3.13)
@@ -64,7 +63,6 @@ PODS:
   - SwiftyJSON (5.0.2)
 
 DEPENDENCIES:
-  - CryptoSwift
   - DefaultsKit
   - DropDown
   - ImageViewer.swift (from `https://github.com/Finb/ImageViewer.swift`)
@@ -87,7 +85,6 @@ DEPENDENCIES:
 SPEC REPOS:
   trunk:
     - Alamofire
-    - CryptoSwift
     - DefaultsKit
     - Differentiator
     - DropDown
@@ -130,7 +127,6 @@ CHECKOUT OPTIONS:
 
 SPEC CHECKSUMS:
   Alamofire: c5f37d8f438dc1d7fd3ff767f2f80fd01ca381d7
-  CryptoSwift: e2e7776512f250e66205955da748e7a4e4abffe0
   DefaultsKit: ff9b29089d6fc08651b81be2d2387bee6eb98b75
   Differentiator: e8497ceab83c1b10ca233716d547b9af21b9344d
   DropDown: 8a2116376c1981888557f72ec2ffc9a5e0e456ec
@@ -159,6 +155,6 @@ SPEC CHECKSUMS:
   SVProgressHUD: 4837c74bdfe2e51e8821c397825996a8d7de6e22
   SwiftyJSON: f5b1bf1cd8dd53cd25887ac0eabcfd92301c6a5a
 
-PODFILE CHECKSUM: a51f212542f1003f54dde47c4f2af0dfd585067d
+PODFILE CHECKSUM: 46172993b3fb32b5f94789d031f6094a3b07e735
 
 COCOAPODS: 1.17.0
